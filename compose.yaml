@@ -1,0 +1,14 @@
+volumes:
+    pulse-data:
+
+services:
+  postgres:
+    image: 'postgres:19'
+    environment:
+      - 'POSTGRES_DB=mydatabase'
+      - 'POSTGRES_PASSWORD=secret'
+      - 'POSTGRES_USER=myuser'
+    ports:
+      - '5433:5432'
+    volumes:
+      - 'pulse-data:/var/lib/postgresql'
