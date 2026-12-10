@@ -1,16 +1,10 @@
 package io.github.allenmoe.pulse.monitor;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.sql.Time;
 import java.time.Instant;
-import java.time.LocalTime;
 
 @Entity
 @Table(name="monitor")
@@ -172,10 +166,6 @@ public class Monitor {
 
     public MonitorState getState() {
         return state;
-    }
-
-    public void setState(MonitorState state) {
-        this.state = state;
     }
 
     public int getConsecutiveFailures() {
