@@ -10,6 +10,12 @@ import java.time.Instant;
 @Table(name="monitor")
 public class Monitor {
 
+    public static final int DEFAULT_INTERVAL_SECONDS = 60;
+    public static final int DEFAULT_TIMEOUT_MS = 5000;
+    public static final int DEFAULT_SLOW_THRESHOLD_MS = 2000;
+    public static final int DEFAULT_FAILURE_THRESHOLD = 3;
+    public static final int DEFAULT_RECOVERY_THRESHOLD = 2;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -29,15 +35,15 @@ public class Monitor {
 
     private String keyword;
 
-    private int intervalSeconds = 60;
+    private int intervalSeconds = DEFAULT_INTERVAL_SECONDS;
 
-    private int timeoutMs = 5000;
+    private int timeoutMs = DEFAULT_TIMEOUT_MS;
 
-    private int slowThresholdMs = 2000;
+    private int slowThresholdMs = DEFAULT_SLOW_THRESHOLD_MS;
 
-    private int failureThreshold = 3;
+    private int failureThreshold = DEFAULT_FAILURE_THRESHOLD;
 
-    private int recoveryThreshold = 2;
+    private int recoveryThreshold = DEFAULT_RECOVERY_THRESHOLD;
 
     @Enumerated(EnumType.STRING)
     private MonitorState state = MonitorState.UNKNOWN;
