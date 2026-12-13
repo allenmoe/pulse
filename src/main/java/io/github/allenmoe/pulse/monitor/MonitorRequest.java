@@ -3,6 +3,8 @@ package io.github.allenmoe.pulse.monitor;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
 
+import java.util.Objects;
+
 public record MonitorRequest(
         @NotBlank
         @Size(max = 100)
@@ -39,7 +41,7 @@ public record MonitorRequest(
         Integer recoveryThreshold,
         Boolean showOnStatusPage
 ) {
-    @AssertTrue(message = "url is required for HTTP and KEYWORD")
+    @AssertTrue(message = "url is required for HTTP and KEYWORD monitors")
     public boolean isUrlPresentWhenRequired() {
         if (type == null) {
             return true;
@@ -81,10 +83,8 @@ public record MonitorRequest(
 
     @AssertTrue(message = "slowThresholdMs must be less than timeoutMs")
     public boolean isSlowThresholdValid() {
-        if (slowThresholdMs == null || timeoutMs == null) {
-            return true;
-        } else {
-            return slowThresholdMs < timeoutMs;
-        }
+        int slow = Objects.requireNonNullElse(slowThresholdMs, Monitor.DEFAULT_SLOW_THRESHOLD_MS);
+        int timeout = Objects.requireNonNullElse(timeoutMs, Monitor.DEFAULT_TIMEOUT_MS);
+        return slow < timeout;
     }
 }
